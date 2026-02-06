@@ -62,13 +62,13 @@ For example, the program will attempt to match with the first occurrence of the 
 
 Each char in the pattern will be aligned below the sequence of chars at the beginning of the sequence.  If a char in the pattern matches with a corresponding char in the sequence, that char will be highlighted green before proceeding with the next comparison.  If the pattern matches with an occurrence in the sequence, a match has been found and the program will terminate; otherwise, the pattern will shift by a single character and resume comparisons until no remaining chars are left in the sequence.
 
-https://user-images.githubusercontent.com/8784297/203253076-d0aa7696-bab3-4806-a500-764882ab1cbf.mp4
+https://github.com/user-attachments/assets/dc672c27-9e84-4ac8-83ac-511de33a1115
 
 Alternatively, the program will attempt to match the pattern *and, and* in a sequence of chars from file *example1.txt* using *Horspool's string matching algorithm* by entering `python3 driver.py example1.txt "and, and" --algm HORSPOOL`.
 
 A shift table of distances and corresponding chars from the alphabet used by the pattern and sequence is displayed above the sequence of chars.  The char in the sequence aligned with the end of the pattern is highlighted blue in the shift table.  If a mismatch occurs, the pattern is shifted by the distance of the corresponding char aligned with the end of the pattern.  Comparisons resume after each time the pattern is shifted until the pattern matches with an occurrence or no more remaining chars are left in the sequence.
 
-https://user-images.githubusercontent.com/8784297/203253144-271cc296-3f2b-48d1-a291-a23e6d624e56.mp4
+https://github.com/user-attachments/assets/48348869-3c2f-4afd-8e17-26acb5a2ff53
 
 Finally, the program will attempt to match the pattern *and, and* in a sequence of chars from file *example1.txt* using the *Boyer-Moore string matching algorithm* by entering `python3 driver.py example1.txt "and, and" --algm BOYERMOORE`.
 
@@ -76,7 +76,7 @@ Similar to Horspool's algorithm, a bad-symbol table of shift distances and corre
 
 If a mismatch occurs and `0 < k < m` chars matched, whereby `k` is the length of the suffix and `m` is the length of the pattern, the pattern is shifted by `d` chars, whereby `d = max(d1, d2)`, `d1 = max((t1 - k), 1)`, `t1` is the shift distance of the corresponding char that caused the mismatch from the bad-symbol table and `d2` is the shift distance of the corresponding suffix length from the good-suffix table.  The distances in the bad-symbol table are displayed as `d1` to reflect these values in such cases.  Comparisons resume after each time the pattern is shifted until the pattern matches with an occurrence or no more remaining chars are left in the sequence.
 
-https://user-images.githubusercontent.com/8784297/203253197-570d77e5-db83-4b7b-a1d7-cb7f9501eaa5.mp4
+https://github.com/user-attachments/assets/ae671c67-b818-4c42-aa70-e94d32d2391b
 
 Upon terminating, the program will output `no occurrence of pattern in sequence` to the console if no match occurred.  Otherwise, the program outputs the index of the first occurrence of the pattern in the sequence of chars.  Regardless of the algorithm chosen or whether a match occurred, the program also outputs the number of steps ensued by the chosen algorithm as well as the steps enused by the other algorithms for the same pattern and sequence:
 ```
@@ -90,3 +90,4 @@ HORSPOOL    : 38 steps
 ### Links
 Here are some resources I found useful when developing this program:
 - [dataclasses — Data Classes](https://docs.python.org/3/library/dataclasses.html) Data Classes (introduced in Python 3.7) are analogous to Structures (structs) in C; especially useful for data representations that don't require their own set of functions or constructor.
+
